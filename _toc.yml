@@ -1,0 +1,7 @@
+# Table of contents, in the legacy format NeuroLibre reads (as in
+# neurolibre/mystical-article). Only the pages listed here are built.
+format: jb-book
+root: paper.md
+chapters:
+  - file: content/figure_demo.md
+  - file: content/provenance.md

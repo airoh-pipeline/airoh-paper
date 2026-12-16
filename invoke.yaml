@@ -1,0 +1,40 @@
+# invoke.yaml — the registry of the paper hub (see airoh.paper)
+
+# Where components are cloned: data/<name>, as NeuroLibre's repo2data installs them.
+data_dir: data
+
+# How a component's own tasks are called, inside its folder.
+component_runner: uv run invoke
+
+# The handbook of the study: always part of a paper project. Cloned by
+# `invoke fetch`, never exported to NeuroLibre. A relative URL resolves against
+# this repository's origin, like a git submodule URL.
+handbook:
+  url: ../airoh-handbook.git
+  commit: e89e9f44b08d850b7894fbb7ba80bd7407b144de
+  path: handbook
+
+# The private review repository (co-authors, emails, reviewer comments).
+# Optional, and never pinned: a collaborator without access gets a warning and
+# carries on. When it is cloned, `invoke verify` checks nothing of it leaked here.
+review:
+  url: ../airoh-paper-review.git
+  path: review
+
+# The components, in the order `invoke run --components all` runs them.
+# Each is cloned to data/<name> and checked out at `commit`. `url` must be
+# https://….git: NeuroLibre installs the same URL through repo2data.
+# `tasks: false` marks a plain data repository (cloned, never invoked).
+# `source: /path` symlinks an existing clone instead of cloning.
+components:
+  demo:
+    url: https://github.com/airoh-pipeline/airoh-project.git
+    commit: 9d72a7af464ac071cbd618e63cc8f968167aba70
+
+# `invoke verify` settings — all optional. See CLAUDE.md, "Verification".
+verify:
+  skip_checks: []
+  ignore_paths: []
+  # Addresses published on purpose (the corresponding author's, in myst.yml):
+  # the privacy check does not report them.
+  privacy_allow: []
