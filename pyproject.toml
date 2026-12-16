@@ -18,6 +18,11 @@ dependencies = [
 dev = ["ruff>=0.1.0"]
 
 
+# Testing an unreleased airoh: a commit of its repository, pinned by hash.
+# Remove this block (and raise the airoh bound) once that commit is on PyPI.
+[tool.uv.sources]
+airoh = { git = "https://github.com/airoh-pipeline/airoh.git", rev = "6314002e9ac2307ef8fe5f8eeab305f5d18001d4" }
+
 [tool.ruff]
 line-length = 100
 extend-exclude = ["data", "handbook", "review"]

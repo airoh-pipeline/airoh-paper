@@ -67,7 +67,8 @@ data/<name>/  handbook/  review/   clones made by `invoke fetch`, gitignored
 
 ## Prototype status
 
-- The demo component (`airoh-project` at `9d72a7a`) does not commit the table the article reads, so `invoke run` needs `invoke run --components demo` first, and `invoke verify` warns. Its `invoke fetch` downloads from figshare, which refused the download (HTTP 403) on 2026-12-16.
+- airoh is taken from a commit of its repository (`[tool.uv.sources]` in `pyproject.toml`) while 0.8.1 is tested; it moves to PyPI once released.
+- The demo component is pinned to a commit of an open `airoh-project` branch that commits the table the article reads.
 
 ## Licence
 
