@@ -22,9 +22,13 @@ resolution-markers = [
 [[package]]
 name = "airoh"
 version = "0.8.1"
-source = { git = "https://github.com/airoh-pipeline/airoh.git?rev=6314002e9ac2307ef8fe5f8eeab305f5d18001d4#6314002e9ac2307ef8fe5f8eeab305f5d18001d4" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "invoke" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9f/28/2090ecb59bcbc840455f257f45a07bc8bf0e4027acb919229d38e23fff87/airoh-0.8.1.tar.gz", hash = "sha256:5980c66e8a1212c77e9f8d2631bddfd622cef1b2c7510f45ec754d2619b23d98", size = 68694, upload-time = "2026-12-16T17:17:09.238Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0c/43/db412da8ac831a876e2fbe8c348590b5c0b701288f97723a5a228de03128/airoh-0.8.1-py3-none-any.whl", hash = "sha256:a7428e03477359ea12af7bbab3edcd2fedc5921e7a3b06e07b9416c182c2f389", size = 54598, upload-time = "2026-12-16T17:17:07.996Z" },
 ]
 
 [[package]]
@@ -1255,7 +1259,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "airoh", git = "https://github.com/airoh-pipeline/airoh.git?rev=6314002e9ac2307ef8fe5f8eeab305f5d18001d4" },
+    { name = "airoh", specifier = ">=0.8.1" },
     { name = "invoke", specifier = ">=2.0" },
     { name = "ipykernel", specifier = ">=6" },
     { name = "jupyter-book", specifier = ">=2" },

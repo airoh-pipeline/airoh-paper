@@ -65,11 +65,6 @@ data/<name>/  handbook/  review/   clones made by `invoke fetch`, gitignored
 | `handbook_link` | there is no `handbook:` entry, or a run entry of the handbook names a commit found in no repository here. |
 | `privacy` | an address or a reviewer quote from `review/` appears in a tracked file (runs only where `review/` is cloned). |
 
-## Prototype status
-
-- airoh is taken from a commit of its repository (`[tool.uv.sources]` in `pyproject.toml`) while 0.8.1 is tested; it moves to PyPI once released.
-- The demo component is pinned to a commit of an open `airoh-project` branch that commits the table the article reads.
-
 ## Licence
 
 Code: MIT (see `LICENSE`). Article text: CC-BY-4.0, as declared in `myst.yml`.

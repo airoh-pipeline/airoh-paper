@@ -32,7 +32,7 @@ review:
 components:
   demo:
     url: https://github.com/airoh-pipeline/airoh-project.git
-    commit: 0f69e2dbc97df9ff791aa87170c70e410e0dbe09
+    commit: 34ca7ad9685f36b0181ddc5c29ddc312a12c542c
 
 # `invoke verify` settings — all optional. See CLAUDE.md, "Verification".
 verify:
