@@ -67,7 +67,6 @@ data/<name>/  handbook/  review/   clones made by `invoke fetch`, gitignored
 
 ## Prototype status
 
-- `pyproject.toml` takes airoh from `../airoh` until airoh 0.8.0 is on PyPI; the deploy workflow needs the release.
 - The demo component (`airoh-project` at `9d72a7a`) does not commit the table the article reads, so `invoke run` needs `invoke run --components demo` first, and `invoke verify` warns. Its `invoke fetch` downloads from figshare, which refused the download (HTTP 403) on 2026-12-16.
 
 ## Licence

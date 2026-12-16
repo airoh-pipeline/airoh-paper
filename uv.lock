@@ -22,18 +22,14 @@ resolution-markers = [
 [[package]]
 name = "airoh"
 version = "0.8.0"
-source = { editable = "../airoh" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "invoke" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "datalad", marker = "extra == 'datalad'", specifier = ">=0.18" },
-    { name = "datalad", marker = "extra == 'full'", specifier = ">=0.18" },
-    { name = "invoke", specifier = ">=2.0" },
+sdist = { url = "https://files.pythonhosted.org/packages/5b/0b/fc466ff71c6bfea1901d8e8beaf63739422c7ffa8ad7aec7802dd9845673/airoh-0.8.0.tar.gz", hash = "sha256:ebfdbb8773cf865fe1e022a8e96a25570c04b41a72a7b495ab867aa9e38bd785", size = 68488, upload-time = "2026-12-16T15:54:24.069Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/09/f3/c70bb293d8c4af29e0151b488df62124123bc02c6db0f631aa498cb06145/airoh-0.8.0-py3-none-any.whl", hash = "sha256:c6b58fdddb908afb87979d19386a5ec723715e2dfe007089c1d8859f122b3f4d", size = 54538, upload-time = "2026-12-16T15:54:22.881Z" },
 ]
-provides-extras = ["datalad", "full"]
 
 [[package]]
 name = "anyio"
@@ -1263,7 +1259,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "airoh", editable = "../airoh" },
+    { name = "airoh", specifier = ">=0.8.0" },
     { name = "invoke", specifier = ">=2.0" },
     { name = "ipykernel", specifier = ">=6" },
     { name = "jupyter-book", specifier = ">=2" },

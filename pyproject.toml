@@ -17,9 +17,6 @@ dependencies = [
 [dependency-groups]
 dev = ["ruff>=0.1.0"]
 
-# Until airoh 0.8.0 is on PyPI: remove this block once it is.
-[tool.uv.sources]
-airoh = { path = "../airoh", editable = true }
 
 [tool.ruff]
 line-length = 100
