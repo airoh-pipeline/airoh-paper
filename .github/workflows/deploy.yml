@@ -1,9 +1,9 @@
-# Build the article and publish it to GitHub Pages, the way a reader (or
-# NeuroLibre) would: clone the components at their pins, then build. No
-# analysis runs here — the article reads what the components committed.
+# Build the article and publish it to GitHub Pages, the way a reader would:
+# clone the components at their pins, then build. No analysis runs here — the
+# article reads what the components committed.
 #
-# Prototype caveat: pyproject.toml takes airoh from a local path (../airoh)
-# until the paper-family release; this workflow needs airoh from PyPI.
+# Needs airoh from PyPI: remove the [tool.uv.sources] block of
+# pyproject.toml once airoh 0.8.0 is published.
 name: Deploy the article
 on:
   push:

@@ -18,15 +18,14 @@ import sys
 from pathlib import Path
 
 root = next(p for p in (Path.cwd(), *Path.cwd().parents) if (p / "myst.yml").is_file())
-sys.path.insert(0, str(root / "content"))
+sys.path.insert(0, str(root / "paper"))
 from _results import RESULTS
 ```
 
 ## Introduction
 
-A NeuroLibre preprint built with MyST {cite:p}`Boudreau2023`. The article computes
-nothing: each analysis lives in its own repository, and the article reads what it
-committed.
+A Jupyter Book 2 article. It computes nothing: each analysis lives in its own
+repository, and the article reads what it committed.
 
 ## Results
 
@@ -39,13 +38,9 @@ The demo component simulated {eval}`RESULTS.n_values` values, with a mean of
 
 The simulated values, redrawn from the demo component's table
 (`data/demo/output_data/simulation_output.csv`). The page that draws it is
-[](content/figure_demo.md).
+[](figure_demo.md).
 :::
 
 The commit of each component the article was built from is listed in
-[](content/provenance.md).
+[](provenance.md).
 
-## References
-
-```{bibliography}
-```

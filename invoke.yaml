@@ -1,13 +1,16 @@
 # invoke.yaml — the registry of the paper hub (see airoh.paper)
 
-# Where components are cloned: data/<name>, as NeuroLibre's repo2data installs them.
+# The article's pages (and the reader of the components' tables).
+paper_dir: paper
+
+# Where components are cloned: data/<name>.
 data_dir: data
 
 # How a component's own tasks are called, inside its folder.
 component_runner: uv run invoke
 
 # The handbook of the study: always part of a paper project. Cloned by
-# `invoke fetch`, never exported to NeuroLibre. A relative URL resolves against
+# `invoke fetch`, never needed to build the article. A relative URL resolves against
 # this repository's origin, like a git submodule URL.
 handbook:
   url: ../airoh-handbook.git
@@ -22,8 +25,8 @@ review:
   path: review
 
 # The components, in the order `invoke run --components all` runs them.
-# Each is cloned to data/<name> and checked out at `commit`. `url` must be
-# https://….git: NeuroLibre installs the same URL through repo2data.
+# Each is cloned to data/<name> and checked out at `commit`. Use a URL the
+# hub's CI can clone (https for a public component).
 # `tasks: false` marks a plain data repository (cloned, never invoked).
 # `source: /path` symlinks an existing clone instead of cloning.
 components:

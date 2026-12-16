@@ -62,18 +62,6 @@ def run_paper(c):
     build_paper(c)
 
 
-@task
-def run_binder(c):
-    """
-    Regenerate binder/ (runtime.txt, requirements.txt, data_requirement.json).
-
-    Derived from pyproject.toml, uv.lock and the components registry. Run it
-    after changing a dependency or a component; `invoke bump` runs it for you.
-    """
-    from airoh.binder import write_binder
-    write_binder(Path.cwd(), c.config)
-
-
 @task(help={
     "components": "First run `invoke run` inside these components. " + COMPONENTS_HELP,
     "force": "Clean first: the article's build, and --force passed to each component.",
@@ -131,22 +119,17 @@ def status(c):
 @task(help={"components": "Components to re-pin (or 'all'; 'handbook' is accepted too)."})
 def bump(c, components):
     """
-    Move each named pin to its clone's HEAD, then regenerate binder/.
+    Move each named pin to its clone's HEAD.
 
     Refuses a clone with uncommitted changes, or a HEAD no remote has: a pin
-    must name a commit others (and NeuroLibre) can fetch.
+    must name a commit others (and the hub's CI) can fetch.
     """
     from airoh.paper import bump_component, select_components
 
     all_components, handbook, _ = registry(c)
     candidates = all_components + ([handbook] if handbook else [])
-    import yaml
-    from airoh.binder import write_binder
-
     for component in select_components(candidates, components):
         bump_component(Path.cwd(), "invoke.yaml", component)
-    # The pins just changed on disk; c.config still holds the old ones.
-    write_binder(Path.cwd(), yaml.safe_load(Path("invoke.yaml").read_text()))
 
 
 # --------------------------------------------------------------------------- #
@@ -158,7 +141,7 @@ def bump(c, components):
 })
 def verify(c, skip=None, strict=False):
     """
-    Check the hub: pins, binder/, NeuroLibre layout, handbook log, privacy, docs.
+    Check the hub: pins, the article's data, the handbook log, privacy, docs.
 
     Not part of `run`. See CLAUDE.md, "Verification", for each check.
     """

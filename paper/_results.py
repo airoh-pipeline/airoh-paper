@@ -1,7 +1,7 @@
 """Thin reader of the tables the components committed. Computes nothing.
 
 Every number and figure of the article comes from here, read from data/<name>/,
-where `invoke fetch` (and NeuroLibre's repo2data) put each component. Add a
+where `invoke fetch` put each component. Add a
 quantity by extending the component that produces the table, never by
 computing it in the article.
 """

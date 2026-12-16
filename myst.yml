@@ -1,16 +1,11 @@
 # See docs at: https://mystmd.org/guide/frontmatter
-# Layout and keys follow neurolibre/mystical-article, so the hub is a
-# NeuroLibre preprint as it stands. Keys marked "production" are overridden
-# by NeuroLibre when the preprint is published.
+# A Jupyter Book 2 site, built by `invoke run` locally and by
+# .github/workflows/deploy.yml for GitHub Pages.
 version: 1
 project:
   title: 'Title of the article'
-  subtitle: A NeuroLibre preprint
-  thebe:
-    binder:
-      url: https://terrarium.evidencepub.io
-      repo: airoh-pipeline/airoh-paper   # production will override this
-      ref: HEAD                    # production will override this
+  # description: one sentence, by the author
+  # github: https://github.com/<org>/my-study.paper
   authors:
     # Never invented: filled in by the author (see the init-airoh-paper skill).
     # The corresponding author also gets `corresponding: true` and `email:`.
@@ -19,25 +14,20 @@ project:
   affiliations:
     - id: lab
       institution: Institution
-  keywords:
-    - reproducible publishing
-  # github: https://github.com/<org>/my-study.paper
-  venue: Neurolibre               # production will override this
-  subject: Living Preprint        # production will override this
-  open_access: true
-  license:
-    content: CC-BY-4.0
-    code: MIT
+  license: CC-BY-4.0
+  # BibTeX entries go in paper/references.bib; cite them with {cite:p}`key`.
   bibliography:
-    - paper.bib
-  # The clones are their own projects: never build their pages.
+    - paper/references.bib
+  # Only the pages listed here are built: the clones under data/, handbook/
+  # and review/ are their own projects.
+  toc:
+    - file: paper/index.md
+    - file: paper/figure_demo.md
+    - file: paper/provenance.md
   exclude:
     - data/**
     - handbook/**
     - review/**
-    - binder/**
 site:
-  # mystical-article uses article-theme ("Or book-theme"). Its renderer, as
-  # downloaded from myst-templates/article-theme@main on 2026-12-16, crashed at
-  # startup (node 24, myst 1.14.0); book-theme builds. Revisit before submission.
   template: book-theme
+  title: Title of the article

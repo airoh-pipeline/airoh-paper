@@ -1,9 +1,0 @@
-{
-  "demo": {
-    "src": "https://github.com/airoh-pipeline/airoh-project.git",
-    "dst": "../data",
-    "projectName": "demo",
-    "dataLayout": "neurolibre",
-    "commit": "9d72a7af464ac071cbd618e63cc8f968167aba70"
-  }
-}

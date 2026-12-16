@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 root = next(p for p in (Path.cwd(), *Path.cwd().parents) if (p / "myst.yml").is_file())
-sys.path.insert(0, str(root / "content"))
+sys.path.insert(0, str(root / "paper"))
 from _results import components
 components()
 ```

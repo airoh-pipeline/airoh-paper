@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check that this paper hub's article and docs still say what its components and code actually support. Runs the mechanical `invoke verify` checks (pins, binder/, NeuroLibre layout, handbook log, privacy, docs), then reads the article and the docs for claims no check can evaluate — numbers typed by hand, prose against the tables it cites, captions against what a figure is, statements that contradict a handbook decision. Use before committing, before a submission, or after a pin moves.
+description: Check that this paper hub's article and docs still say what its components and code actually support. Runs the mechanical `invoke verify` checks (pins, the article's data, handbook log, privacy, docs), then reads the article and the docs for claims no check can evaluate — numbers typed by hand, prose against the tables it cites, captions against what a figure is, statements that contradict a handbook decision. Use before committing, before a submission, or after a pin moves.
 ---
 
 # Verify (paper hub)
@@ -42,7 +42,7 @@ pass reads its tables.
 
 ## Step 2 — The judgment pass
 
-Read in full: `paper.md`, every page in `_toc.yml`, `content/_results.py`, README.md,
+Read in full: every page in the `toc` of `myst.yml`, `paper/_results.py`, README.md,
 CLAUDE.md, `tasks.py`, the comments of `invoke.yaml` and `myst.yml`. For each component,
 read its `output_data/CONTENT.md` (under `data/<name>/`). Read the handbook's
 `decisions/index.md`, the records it marks Accepted or Proposed, and `open-questions.md`.
@@ -79,7 +79,7 @@ handbook decides; the article reports.
 ### The docs against the code
 
 README.md and CLAUDE.md claims about tasks (what `fetch`, `run`, `clean`, `bump` do, what is
-skipped, what refuses) against `tasks.py` and `airoh.paper`. Claims in `content/_results.py`'s
+skipped, what refuses) against `tasks.py` and `airoh.paper`. Claims in `paper/_results.py`'s
 docstring ("computes nothing") against its code: a groupby or a model fit there is
 computation that belongs in a component.
 

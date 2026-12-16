@@ -1,6 +1,6 @@
 ---
 name: init-airoh-paper
-description: Set up a study from the airoh-paper template — the hub that holds the article (a NeuroLibre preprint) and pins the study's handbook, analyses and private review repository. Asks for the study's details, checks the GitHub organization, proposes the companion repositories and creates none of them without an explicit yes. Use when starting a new paper project from this template.
+description: Set up a study from the airoh-paper template — the hub that holds the article (a Jupyter Book 2 site published by GitHub Actions) and pins the study's handbook, analyses and private review repository. Asks for the study's details, checks the GitHub organization, proposes the companion repositories and creates none of them without an explicit yes. Use when starting a new paper project from this template.
 ---
 
 # Init airoh paper
@@ -11,7 +11,7 @@ A study made from the airoh family has up to four kinds of repository:
 
 | Repository | Template | Visibility |
 |---|---|---|
-| `<study>.paper` — this hub | `airoh-paper` | public (NeuroLibre builds from it) |
+| `<study>.paper` — this hub | `airoh-paper` | public (its site is published to GitHub Pages) |
 | `<study>.handbook` — design, decisions, log of runs | `airoh-handbook` | the author's choice |
 | `<study>.<analysis>` — one per analysis | `airoh-project` | the author's choice |
 | `<study>.paper.review` — co-authors, emails, feedback | `airoh-paper-review` | **always private** |
@@ -106,10 +106,11 @@ remote. Never push.
 Then fill in the hub:
 
 - `myst.yml`: `title`, `authors` (with `corresponding: true` and `email` for the
-  corresponding author), `affiliations`, `keywords`, `github`, `thebe.binder.repo`.
+  corresponding author), `affiliations`, `description`, `github`, and `site.title`.
 - `invoke.yaml`: `handbook.url` (`../<study>.handbook.git`), `handbook.commit` (the
   handbook's HEAD after Step 5), `review.url` (`../<study>.paper.review.git`), and one
-  `components:` entry per analysis — `url` (https, ending in `.git`) and the full `commit`.
+  `components:` entry per analysis — a `url` the hub's CI can clone (https for a public
+  component) and the full `commit`.
 - `pyproject.toml`: `name` = `<study>-paper`.
 - If the corresponding author's email goes in `myst.yml`, add it to
   `verify: privacy_allow:` (it will also be in the review's tracking sheets).
@@ -123,8 +124,8 @@ Set its date to today, then write **0002 — the hub layout and the components**
 `decisions/template.md`:
 
 - Context: the study's article needs every analysis pinned and checkable.
-- Decision: the hub `<study>.paper` (NeuroLibre layout, components pinned in
-  `invoke.yaml`), the handbook, the review repository (private), and each analysis by name,
+- Decision: the hub `<study>.paper` (a Jupyter Book 2 article under `paper/`, built
+  by GitHub Actions, components pinned in `invoke.yaml`), the handbook, the review repository (private), and each analysis by name,
   new or reused, with the commit pinned.
 - Consequences, Alternatives considered (git submodules; a single repository), Pages
   affected (link `../design/overview.md`, and add the components to its table).
@@ -137,14 +138,13 @@ is pushed, or edit `handbook.commit` by hand when local only).
 ## Step 6 — Remove the demo and check
 
 1. Remove the `demo` component from `invoke.yaml`, its figure page
-   (`content/figure_demo.md`, and its entry in `_toc.yml`), the `Results` quantities that
-   read it in `content/_results.py`, and the demo sentences of `paper.md`. Keep
-   `content/provenance.md`.
+   (`paper/figure_demo.md`, and its entry in the `toc` of `myst.yml`), the `Results`
+   quantities that read it in `paper/_results.py`, and the demo sentences of
+   `paper/index.md`. Keep `paper/provenance.md`.
 2. `uv run invoke fetch` — clones the handbook and each component at its pin.
-3. `uv run invoke run-binder` — regenerates `binder/` for the real components.
-4. `uv run invoke verify` — report every FAIL and WARN. A WARN that a component is named in
+3. `uv run invoke verify` — report every FAIL and WARN. A WARN that a component is named in
    no record means Step 5 missed it.
-5. `uv run invoke run-smoke` — fetches, runs every component, builds the article.
+4. `uv run invoke run-smoke` — fetches, runs every component, builds the article.
 
 Report what was created (and where), what was left as a placeholder for the author, and
 any check that did not pass. Do not commit in the hub unless the author asks.
