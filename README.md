@@ -51,7 +51,7 @@ data/<name>/  handbook/  review/          clones made by `invoke fetch`, gitigno
 
 - **The article computes nothing.** Every number is an `{eval}` expression and every figure is drawn from a table that a component committed. `content/_results.py` is the only reader.
 - **Components are pinned in `invoke.yaml`**, not as git submodules. `invoke bump --components demo` moves a pin once the component's work is pushed.
-- **NeuroLibre installs the same components** through repo2data, from `binder/data_requirement.json`, into the same `data/<name>/` folders. repo2data does not check out a pinned commit yet: the pin is enforced by `invoke fetch` and shown on the article's provenance page.
+- **NeuroLibre installs the same components** through repo2data, from `binder/data_requirement.json`, into the same `data/<name>/` folders. repo2data does not check out a pinned commit yet (an upstream change is drafted): the pin is enforced by `invoke fetch`, and the article's provenance page shows the commit actually installed next to the pin.
 - **A component must commit the tables the article reads.** NeuroLibre installs components without running them. `invoke verify` warns about an article that reads a file a component computed but did not commit.
 
 ## Verification

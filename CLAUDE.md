@@ -68,7 +68,7 @@ review/             clone of the private review repository (gitignored, optional
 
 `invoke run-binder` writes `binder/` from the hub's records: `runtime.txt` from `requires-python`, `requirements.txt` from `uv export` of the main dependencies (the `dev` group — airoh, invoke, jupyter-book, ruff — is left out: pages never import it), and `data_requirement.json` with one repo2data entry per component (`src`, `dst: ../data`, `projectName`, `dataLayout: neurolibre`, `commit`). Never edit these files by hand.
 
-repo2data cannot check out a pinned commit today: it installs the default branch. The `commit` key is ignored by it, but invalidates its cache on a bump, and is the key an upstream change will honour. Until then the pin is enforced by `invoke fetch` and shown by `content/provenance.md`.
+repo2data cannot check out a pinned commit today: it installs the default branch and ignores the `commit` key, which a proposed upstream change honours. Worse, a changed entry on an existing install does not re-install: `datalad install` refuses the folder or silently keeps the old checkout (tested 2026-12-16). Until the change lands, the pin is enforced by `invoke fetch`, and `content/provenance.md` shows, in the built article, the commit actually installed next to the pin.
 
 Keep the page dependencies (`[project] dependencies` in `pyproject.toml`) to what a page imports.
 
