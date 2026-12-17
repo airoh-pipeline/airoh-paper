@@ -14,7 +14,7 @@ component_runner: uv run invoke
 # this repository's origin, like a git submodule URL.
 handbook:
   url: ../airoh-handbook.git
-  commit: faf19c8396532d4ffb5beaa4a160aa6cf2012e22
+  commit: a8a053185da8776dbd4223773ee738a227b80e2f
   path: handbook
 
 # The private review repository (co-authors, emails, reviewer comments).

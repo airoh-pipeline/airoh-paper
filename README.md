@@ -9,7 +9,7 @@ The hub of a study: one article, built as a [Jupyter Book 2](https://jupyterbook
 | `airoh-handbook` | `<study>.handbook` | project's choice | Design, decisions, roadmap, log of runs |
 | `airoh-paper-review` | `<study>.paper.review` | **always private** | Co-authors, emails, reviewer feedback |
 
-To start a study from this template, ask Claude Code to run the `init-airoh-paper` skill (`.claude/skills/init-airoh-paper/`): it asks for the study's details, proposes the companion repositories, and creates nothing without your explicit yes.
+To start a study from this template, ask Claude Code to run the `init-airoh-paper` skill (`.claude/skills/init-airoh-paper/`): it asks for the study's details, proposes the companion repositories, and creates nothing without your explicit yes. Each companion then sets itself up with its own init skill (`init-airoh-handbook`, `init-airoh-paper-review`), which the hub's skill follows in that companion's clone.
 
 ## Quick start
 

@@ -80,4 +80,4 @@ Run `invoke verify` before committing, and keep README.md and this file current 
 
 ## Skills
 
-`.claude/skills/` holds `init-airoh-paper` (set up a study from this template) and `verify`. Each exists as a directory (the source you edit) and a `.zip`. **Re-zip after editing a skill:** `cd .claude/skills && zip -qr <name>.zip <name> -x '*/.*'`.
+`.claude/skills/` holds `init-airoh-paper` (set up a study from this template) and `verify`. `init-airoh-paper` only orchestrates: each companion's placeholders are filled by that companion's own init skill (`init-airoh-handbook`, `init-airoh-paper-review`), never from here. Each exists as a directory (the source you edit) and a `.zip`. **Re-zip after editing a skill:** `cd .claude/skills && zip -qr <name>.zip <name> -x '*/.*'`.

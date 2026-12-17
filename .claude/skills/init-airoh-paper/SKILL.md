@@ -117,23 +117,25 @@ Then fill in the hub:
 - README.md and CLAUDE.md: replace the template's description with the study's; keep the
   task table and the rules.
 
-## Step 5 — The handbook's first records
+## Step 5 — Each companion sets itself up
 
-In the handbook (its own clone), the template ships `decisions/0001-handbook-format.md`.
-Set its date to today, then write **0002 — the hub layout and the components**, from
-`decisions/template.md`:
+Each companion template ships its own init skill, which owns its placeholders. In each
+companion's clone, follow that skill, passing what Step 1 and Step 3 gave so the author is
+not asked twice:
 
-- Context: the study's article needs every analysis pinned and checkable.
-- Decision: the hub `<study>.paper` (a Jupyter Book 2 article under `paper/`, built
-  by GitHub Actions, components pinned in `invoke.yaml`), the handbook, the review repository (private), and each analysis by name,
-  new or reused, with the commit pinned.
-- Consequences, Alternatives considered (git submodules; a single repository), Pages
-  affected (link `../design/overview.md`, and add the components to its table).
+- **Handbook**: `.claude/skills/init-airoh-handbook/SKILL.md`, with the study name, the
+  overview, the handbook's GitHub URL, and the components (the hub, the review repository,
+  each analysis new or reused, with its pinned commit).
+- **Review**: `.claude/skills/init-airoh-paper-review/SKILL.md`, with the study name and
+  the authors (emails go there, never here). It stops if the repository is not private.
+- **New analyses**: their own `/init-airoh-project` is the author's to run later, one per
+  analysis; it asks about the analysis itself.
 
-Update the handbook's `index.md` (overview from Step 1, **Last update:** today) and run
-`uv run invoke verify` there. Commit in the handbook; push only with Step 3's consent.
-Then pin the handbook's new HEAD in the hub (`invoke bump --components handbook` once it
-is pushed, or edit `handbook.commit` by hand when local only).
+If a companion has no init skill (made from an older template), say so and leave its
+placeholders to the author rather than filling them from here. Commit in each companion;
+push only with Step 3's consent. Then pin the handbook's new HEAD in the hub
+(`invoke bump --components handbook` once it is pushed, or edit `handbook.commit` by hand
+when local only).
 
 ## Step 6 — Remove the demo and check
 
@@ -143,7 +145,7 @@ is pushed, or edit `handbook.commit` by hand when local only).
    `paper/index.md`. Keep `paper/provenance.md`.
 2. `uv run invoke fetch` — clones the handbook and each component at its pin.
 3. `uv run invoke verify` — report every FAIL and WARN. A WARN that a component is named in
-   no record means Step 5 missed it.
+   no record means the handbook's init skipped it.
 4. `uv run invoke run-smoke` — fetches, runs every component, builds the article.
 
 Report what was created (and where), what was left as a placeholder for the author, and
