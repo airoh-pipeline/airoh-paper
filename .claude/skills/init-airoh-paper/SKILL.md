@@ -38,7 +38,7 @@ explicit yes to a full list.**
 Ask for, and wait for answers to:
 
 1. **Study name**, short and lowercase (`friends-reasons`). It prefixes every repository.
-2. **Title** of the article.
+2. **Title** of the article, and a **short title** for the site's header and tab.
 3. **Overview**: one to three sentences, in the author's words.
 4. **Authors**: name, affiliation, ORCID if they have one; who is corresponding, and their
    email. Never fill these from memory or from other repositories.
@@ -105,14 +105,16 @@ remote. Never push.
 
 Then fill in the hub:
 
-- `myst.yml`: `title`, `authors` (with `corresponding: true` and `email` for the
-  corresponding author), `affiliations`, `description`, `github`, and `site.title`.
+- `paper/index.md`, the title page: the full title as its H1; in its front matter
+  `short_title`, `authors` (with `corresponding: true` and `email` for the corresponding
+  author) and `affiliations`.
+- `myst.yml`: the short title as `title` and `site.title`, `description`, `github`.
 - `invoke.yaml`: `handbook.url` (`../<study>.handbook.git`), `handbook.commit` (the
   handbook's HEAD after Step 5), `review.url` (`../<study>.paper.review.git`), and one
   `components:` entry per analysis — a `url` the hub's CI can clone (https for a public
   component) and the full `commit`.
 - `pyproject.toml`: `name` = `<study>-paper`.
-- If the corresponding author's email goes in `myst.yml`, add it to
+- If the corresponding author's email goes in `paper/index.md`, add it to
   `verify: privacy_allow:` (it will also be in the review's tracking sheets).
 - README.md and CLAUDE.md: replace the template's description with the study's; keep the
   task table and the rules.
@@ -141,8 +143,8 @@ when local only).
 
 1. Remove the `demo` component from `invoke.yaml`, its figure page
    (`paper/figure_demo.md`, and its entry in the `toc` of `myst.yml`), the `Results`
-   quantities that read it in `paper/_results.py`, and the demo sentences of
-   `paper/index.md`. Keep `paper/provenance.md`.
+   quantities that read it in `paper/_results.py`, and the demo sentences and
+   figure of `paper/results.md`. Keep `paper/provenance.md`.
 2. `uv run invoke fetch` — clones the handbook and each component at its pin.
 3. `uv run invoke verify` — report every FAIL and WARN. A WARN that a component is named in
    no record means the handbook's init skipped it.
